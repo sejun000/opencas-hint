@@ -1,0 +1,23 @@
+### struct request_queue q;blk_queue_discard(&q); ###
+make: Entering directory '/home/sejun000/open-cas-linux-25.12.0.0997.release/configure.d/1_has_discard_support.conf_dir'
+make -C /lib/modules/6.17.0-19-generic/build/ M=/home/sejun000/open-cas-linux-25.12.0.0997.release/configure.d/1_has_discard_support.conf_dir modules
+make[1]: Entering directory '/usr/src/linux-headers-6.17.0-19-generic'
+make[2]: Entering directory '/home/sejun000/open-cas-linux-25.12.0.0997.release/configure.d/1_has_discard_support.conf_dir'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  You are using:           gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  CC [M]  test_mod.o
+test_mod.c: In function ‘test_init_module’:
+test_mod.c:7:24: error: implicit declaration of function ‘blk_queue_discard’; did you mean ‘blk_queue_dax’? [-Werror=implicit-function-declaration]
+    7 | struct request_queue q;blk_queue_discard(&q);
+      |                        ^~~~~~~~~~~~~~~~~
+      |                        blk_queue_dax
+cc1: some warnings being treated as errors
+make[4]: *** [/usr/src/linux-headers-6.17.0-19-generic/scripts/Makefile.build:287: test_mod.o] Error 1
+make[3]: *** [/usr/src/linux-headers-6.17.0-19-generic/Makefile:2016: .] Error 2
+make[2]: *** [/usr/src/linux-headers-6.17.0-19-generic/Makefile:248: __sub-make] Error 2
+make[2]: Leaving directory '/home/sejun000/open-cas-linux-25.12.0.0997.release/configure.d/1_has_discard_support.conf_dir'
+make[1]: *** [Makefile:248: __sub-make] Error 2
+make[1]: Leaving directory '/usr/src/linux-headers-6.17.0-19-generic'
+make: *** [Makefile:21: all] Error 2
+make: Leaving directory '/home/sejun000/open-cas-linux-25.12.0.0997.release/configure.d/1_has_discard_support.conf_dir'
