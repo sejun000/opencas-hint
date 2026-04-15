@@ -609,6 +609,13 @@ uint64_t ocf_forward_get_flags(ocf_forward_token_t token)
 	return (token & 1) ? 0 : req->flags;
 }
 
+bool ocf_forward_is_hit(ocf_forward_token_t token)
+{
+	struct ocf_request *req = (struct ocf_request *)(token & ~1);
+
+	return req->info.hit_no == req->core_line_count;
+}
+
 static inline void _ocf_forward_get(ocf_forward_token_t token)
 {
 	struct ocf_request *req = (struct ocf_request *)(token & ~1);

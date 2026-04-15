@@ -154,6 +154,13 @@ uint8_t ocf_forward_get_io_class(ocf_forward_token_t token);
 uint64_t ocf_forward_get_flags(ocf_forward_token_t token);
 
 /**
+ * @brief Check if the forwarded request is a cache hit (overwrite)
+ * @param[in] token Forward token
+ * @return true if all cache lines are hits, false otherwise (insert)
+ */
+bool ocf_forward_is_hit(ocf_forward_token_t token);
+
+/**
  * @brief Forward io to another subvolume
  *
  * Forwarding automatically increases forwarded io refcount, so at some

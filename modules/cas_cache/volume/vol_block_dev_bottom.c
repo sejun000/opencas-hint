@@ -185,6 +185,10 @@ static void block_dev_forward_io(ocf_volume_t volume,
 		CAS_BIO_OP_FLAGS(bio) |= filter_req_flags(bio_dir, flags);
 		bio->bi_end_io = CAS_REFER_BLOCK_CALLBACK(cas_bd_forward_end);
 
+		/* Cache hit/miss hint: hit(overwrite)=1, miss(insert)=0 */
+		if (bio_dir == WRITE)
+			bio->bi_write_hint = ocf_forward_is_hit(token) ? 1 : 0;
+
 		/* Add pages */
 		while (cas_io_iter_is_next(&iter) && bytes) {
 			struct page *page = cas_io_iter_current_page(&iter);
